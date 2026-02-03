@@ -1,15 +1,18 @@
-```bash
-Step 1: Sync with main
-git checkout main
-git pull origin main
+# Day 6 Analysis — instructions
 
-Step 2: Create a feature branch
-git checkout -b user/task
+Run `notebooks/Evaluation_and_Analysis.ipynb` from repo root.
 
-Step 3: Do only their assigned task
-No refactors, no extras.
+Required input files (place under `feature_engineering_output/`):
+- tfidf_X_train.npz, tfidf_X_test.npz, y_train.npy, y_test.npy
+- tfidf_vectorizer.pkl (recommended) or tfidf_vocabulary.txt
 
-Step 4: Push & open PR
-git push origin user/task
+Optional (if present):
+- models/*.pkl            -> evaluated automatically if present
+- train_split.csv, test_split.csv -> used to map misclassified rows to raw text
 
-PR → base: main
+Outputs created:
+- analysis_results/model_evaluation_summary.csv
+- analysis_results/top_features_*.csv
+- analysis_results/cosine_similarity_top_words.csv
+- analysis_results/false_pos_examples.csv (if mapping available)
+- figs/*.png
